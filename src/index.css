@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: light --default, dark;
+  themes: light, dark;
 }
 
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 a.active{
   @apply bg-base-300
 }
