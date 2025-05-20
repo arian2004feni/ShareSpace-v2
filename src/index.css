@@ -7,3 +7,11 @@
 a.active{
   @apply bg-base-300
 }
+
+.carousel .control-dots .dot{
+  @apply size-3! rounded-sm! bg-[#657C6A]!;
+}
+
+.carousel .control-dots .dot .selected{
+  @apply bg-amber-200!;
+}
