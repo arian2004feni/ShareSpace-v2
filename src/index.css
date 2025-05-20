@@ -5,11 +5,15 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 a.active{
-  @apply bg-base-300
+  @apply bg-[#262962] text-white;
 }
 
 .carousel .control-dots .dot{
-  @apply size-3! rounded-sm! bg-[#657C6A]!;
+  @apply size-3! rounded-sm! bg-[#262962]! dark:bg-white!;
+}
+
+.bg_interval{
+  @apply bg-gradient-to-r from-65% to-35% via-transparent ;
 }
 
 .carousel .control-dots .dot .selected{

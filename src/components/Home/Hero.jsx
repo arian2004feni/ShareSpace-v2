@@ -9,10 +9,10 @@ const Hero = () => {
           autoPlay
           infiniteLoop
           showThumbs={false}
-          showArrows={false}
+          showArrows={true}
           showStatus={false}
           interval={3000}>
-          <div className=" bg-gradient-to-r from-[#FFFBDE] from-65% to-35% via-transparent to-[#129990]">
+          <div className="bg_interval from-[#FFFBDE] to-[#129990] dark:to-[#FFFBDE] dark:from-[#129990]">
             <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
             <div className="space-y-5 text-start">
               <h1 className="text-6xl font-bold">We Find Your Perfect Roommates</h1>
@@ -30,7 +30,7 @@ const Hero = () => {
             </div>
           </div>
           </div>
-          <div className=" bg-gradient-to-r from-[#F0F2BD] from-65% to-35% via-transparent to-[#CA7842]">
+          <div className="bg_interval from-[#90D1CA] to-[#393E46] dark:to-[#90D1CA] dark:from-[#393E46]">
             <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
             <div className="space-y-5 text-start">
               <h1 className="text-6xl font-bold">We Find Your Perfect Roommates</h1>
@@ -48,7 +48,7 @@ const Hero = () => {
             </div>
           </div>
           </div>
-          <div className=" bg-gradient-to-r from-[#EFEEEA] from-65% to-35% via-transparent to-[#273F4F]">
+          <div className="bg_interval from-[#EFEEEA] to-[#273F4F] dark:to-[#EFEEEA] dark:from-[#273F4F]">
             <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
             <div className="space-y-5 text-start">
               <h1 className="text-6xl font-bold">We Find Your Perfect Roommates</h1>
@@ -66,7 +66,7 @@ const Hero = () => {
             </div>
           </div>
           </div>
-          <div className=" bg-gradient-to-r from-[#FAF6E9] from-65% to-35% via-transparent to-[#A0C878]">
+          <div className="bg_interval from-[#F1EFEC] to-[#604652] dark:to-[#F1EFEC] dark:from-[#604652]">
             <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
             <div className="space-y-5 text-start">
               <h1 className="text-6xl font-bold">We Find Your Perfect Roommates</h1>
