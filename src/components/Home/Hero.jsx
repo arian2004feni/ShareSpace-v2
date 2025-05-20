@@ -9,9 +9,11 @@ const Hero = () => {
           autoPlay
           infiniteLoop
           showThumbs={false}
-          showArrows={true}
+          stopOnHover={false}
+          showArrows={false}
           showStatus={false}
-          interval={3000}>
+          transitionTime={1000}
+          interval={4000}>
           <div className="bg_interval from-[#FFFBDE] to-[#129990] dark:to-[#FFFBDE] dark:from-[#129990]">
             <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
             <div className="space-y-5 text-start">
@@ -25,7 +27,7 @@ const Hero = () => {
               <img
                 src="img/hero-1.jpg"
                 alt="Roommates matching"
-                className="w-full h-[600px] object-cover"
+                className="w-full h-[600px] object-cover shadow-2xl"
               />
             </div>
           </div>
@@ -43,7 +45,7 @@ const Hero = () => {
               <img
                 src="img/hero-2.jpg"
                 alt="Roommates matching"
-                className="w-full h-[600px] object-cover"
+                className="w-full h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>
@@ -61,7 +63,7 @@ const Hero = () => {
               <img
                 src="img/hero-4.jpg"
                 alt="Roommates matching"
-                className="w-full h-[600px] object-cover"
+                className="w-full h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>
@@ -79,7 +81,7 @@ const Hero = () => {
               <img
                 src="img/hero-3.webp"
                 alt="Roommates matching"
-                className="w-full h-[600px] object-cover"
+                className="w-full h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>

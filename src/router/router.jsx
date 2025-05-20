@@ -1,6 +1,9 @@
 import { createBrowserRouter } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import Home from "../Pages/Home";
+import AddRoommate from "../Pages/AddRoommate";
+import Login from "../components/auth/Login";
+import SignIn from "../components/auth/SignIn";
 
 export const router = createBrowserRouter([
   {
@@ -10,6 +13,18 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home
+      },
+      {
+        path: '/add_roommate',
+        Component: AddRoommate
+      },
+      {
+        path: '/login',
+        Component: Login
+      },
+      {
+        path: '/register',
+        Component: SignIn
       }
     ]
   }

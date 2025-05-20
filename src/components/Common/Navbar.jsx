@@ -14,7 +14,7 @@ const Navbar = () => {
   };
 
   const light = <svg
-    className="swap-off size-8 fill-[#262962]"
+    className="swap-off size-8 fill-[#D9D69D]"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24">
     <path
@@ -22,7 +22,7 @@ const Navbar = () => {
   </svg>;
 
   const dark = <svg
-    className="swap-on size-8 fill-white"
+    className="swap-on size-8 fill-[#262962]"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24">
     <path
@@ -31,14 +31,14 @@ const Navbar = () => {
 
   const links = <>
     <li><NavLink to='/' className="">Home</NavLink></li>
-    <li><NavLink to='/a' className="">Add to Find Roommate</NavLink></li>
+    <li><NavLink to='/add_roommate' className="">Add to Find Roommate</NavLink></li>
     <li><NavLink to='/b' className="">Browse Listing</NavLink></li>
     <li><NavLink to='/c' className="">My Listings</NavLink></li>
   </>
 
   return (
-    <nav className='relative'>
-      <div className="absolute w-full z-50">
+    <nav className=''>
+      <div className="w-full shadow z-50">
         <div className="navbar container mx-auto">
           <div className="navbar-start">
             <div className="dropdown">
@@ -55,7 +55,7 @@ const Navbar = () => {
             <Link className="invert-0 dark:invert-100"><img src="img/logo.svg" alt="logo" className='h-12' /></Link>
           </div>
           <div className="navbar-center hidden lg:flex">
-            <ul className="menu menu-horizontal px-1">
+            <ul className="menu menu-lg menu-horizontal px-1">
               {links}
             </ul>
           </div>
@@ -65,8 +65,8 @@ const Navbar = () => {
             </button>
 
             <ul className="menu menu-horizontal gap-4 px-1">
-              <li><Link className="btn bg-transparent dark:border-[#262962] dark:text-[#262962] text-white font-bold text-lg">Login</Link></li>
-              <li><Link className="btn bg-[#262962] border-[#262962] shadow-none text-white font-bold text-lg">Signup</Link></li>
+              <li><Link to='/login' className="btn bg-transparent border-[#262962] dark:text-[#D9D69D] dark:border-[#D9D69D] text-[#262962] font-bold text-lg">Login</Link></li>
+              <li><Link to='/register' className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-bold text-lg">Signup</Link></li>
             </ul>
           </div>
         </div>
