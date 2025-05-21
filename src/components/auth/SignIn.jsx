@@ -1,7 +1,45 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router';
+import { AuthContext } from '../../Context/AuthContext';
+import { updateProfile } from 'firebase/auth';
 
 const SignIn = () => {
+  const { createUser, googleSignIn, user } = use(AuthContext);
+
+  const handleCreateUser = (e) => {
+    e.preventDefault();
+
+    const name = e.target.name.value;
+    const photo = e.target.photo.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    if (!user) {
+      createUser(email, password)
+        .then(res => {
+          console.log(res);
+          const userInfo = {
+            displayName: name,
+            photoURL: photo
+          }
+          updateProfile(res.user, userInfo)
+            .then(() => { })
+            .catch(err => console.log(err))
+        })
+        .catch(err => console.log(err))
+    }
+  }
+
+  const googleLogIn = () => {
+    if (!user) {
+      googleSignIn()
+        .then(res => {
+          console.log('google', res);
+        })
+        .catch(err => console.log(err))
+    }
+  }
+
   return (
     <section className='bg_add_light bg_add_dark min-h-screen grid items-center'>
       <div className='container mx-auto grid grid-cols-2 py-10'>
@@ -10,7 +48,7 @@ const SignIn = () => {
           <h3 className='text-white dark:text-black my-5 text-5xl font-bold'>Don't waste you time</h3>
           <p className='text-white/60 dark:text-black text-2xl w-lg mb-10 text-center'>Sign In with social links are easy and most recommended</p>
           {/* Google */}
-          <button className="btn bg-white text-black relative border-[#e5e5e5] w-lg btn-xl">
+          <button onClick={googleLogIn} className="btn bg-white text-black relative border-[#e5e5e5] w-lg btn-xl">
             <svg aria-label="Google logo" className='size-10 absolute left-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g><path d="m0 0H512V512H0" fill="#fff"></path><path fill="#34a853" d="M153 292c30 82 118 95 171 60h62v48A192 192 0 0190 341"></path><path fill="#4285f4" d="m386 400a140 175 0 0053-179H260v74h102q-7 37-38 57"></path><path fill="#fbbc02" d="m90 341a208 200 0 010-171l63 49q-12 37 0 73"></path><path fill="#ea4335" d="m153 219c22-69 116-109 179-50l55-54c-78-75-230-72-297 55"></path></g></svg>
             Sign in with Google
           </button>
@@ -18,7 +56,7 @@ const SignIn = () => {
         <div className='bg-[#DFD3C3] dark:bg-[#222831] p-20'>
           <h2 className='text-6xl font-semibold'>Create your account</h2>
           <p className='text-2xl my-8'>Before you get started, you must login or register if you don't already have an account.</p>
-          <form className='space-y-4 mb-4'>
+          <form onSubmit={handleCreateUser} className='space-y-4 mb-4'>
             <fieldset className="fieldset">
               <legend className="fieldset-legend text-xl">Username</legend>
               <input required name='name' type="text" className="input input-xl w-full" placeholder="Enter your username" />
