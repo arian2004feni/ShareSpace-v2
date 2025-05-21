@@ -1,10 +1,10 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { AuthContext } from '../../Context/AuthContext';
 import { updateProfile } from 'firebase/auth';
 
 const SignIn = () => {
-  const { createUser, googleSignIn, user } = use(AuthContext);
+  const { createUser, googleSignIn, user, setLoading } = use(AuthContext);
 
   const handleCreateUser = (e) => {
     e.preventDefault();
@@ -23,10 +23,18 @@ const SignIn = () => {
             photoURL: photo
           }
           updateProfile(res.user, userInfo)
-            .then(() => { })
-            .catch(err => console.log(err))
+            .then(() => {
+              setLoading(false)
+            })
+            .catch(err => {
+              console.log(err)
+              setLoading(false)
+            })
         })
-        .catch(err => console.log(err))
+        .catch(err => {
+          console.log(err)
+          setLoading(false)
+        })
     }
   }
 
@@ -34,10 +42,18 @@ const SignIn = () => {
     if (!user) {
       googleSignIn()
         .then(res => {
+          setLoading(false)
           console.log('google', res);
         })
-        .catch(err => console.log(err))
+        .catch(err => {
+          console.log(err)
+          setLoading(false)
+        })
     }
+  }
+
+  if (user) {
+    return <Navigate to={location?.state || '/'} />
   }
 
   return (

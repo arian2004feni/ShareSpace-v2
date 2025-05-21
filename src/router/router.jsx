@@ -4,6 +4,7 @@ import Home from "../Pages/Home";
 import AddRoommate from "../Pages/AddRoommate";
 import Login from "../components/auth/Login";
 import SignIn from "../components/auth/SignIn";
+import PrivateRouter from "./PrivateRouter";
 
 export const router = createBrowserRouter([
   {
@@ -16,7 +17,7 @@ export const router = createBrowserRouter([
       },
       {
         path: '/add_roommate',
-        Component: AddRoommate
+        element: <PrivateRouter><AddRoommate /></PrivateRouter>
       },
       {
         path: '/login',

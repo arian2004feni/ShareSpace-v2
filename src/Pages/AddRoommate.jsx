@@ -1,4 +1,11 @@
+import { use } from "react";
+import { AuthContext } from "../Context/AuthContext";
+
 const AddRoommate = () => {
+
+  const {user} = use(AuthContext)
+
+
 
   const handleAddData = (e) => {
     e.preventDefault();
@@ -31,12 +38,12 @@ const AddRoommate = () => {
 
           <div className="space-y-8">
             <label className="floating-label">
-              <span>Name </span>
-              <input required type="text" name='name' placeholder="Name" className="input input-xl input_dark input_light" />
+              {/* <span>Name </span> */}
+              <input required type="text" name='name' placeholder="Name" readOnly value={user?.displayName} className="input focus:outline-none focus:border-b-2! input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
-              <span>Email </span>
-              <input required type="email" name='email' placeholder="Email" className="input input-xl input_dark input_light" />
+              {/* <span>Email </span> */}
+              <input required type="email" name='email' placeholder="Email" readOnly value={user?.email} className="input focus:outline-none focus:border-b-2! input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
               <span>Location</span>

@@ -1,9 +1,9 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { AuthContext } from '../../Context/AuthContext';
 
 const Login = () => {
-  const { signInUser, googleSignIn, user } = use(AuthContext);
+  const { signInUser, googleSignIn, user, setLoading } = use(AuthContext);
 
 
   const handleSignIn = (e) => {
@@ -12,21 +12,34 @@ const Login = () => {
     const password = e.target.password.value;
 
     signInUser(email, password)
-    .then(res=>console.log(res))
-    .catch(err=>console.log(err))
+      .then(res => {
+        setLoading(false);
+        console.log(res.user);
+      })
+      .catch(err => {
+        setLoading(false)
+        console.log(err)
+      })
   }
 
   const googleLogIn = () => {
     if (!user) {
       googleSignIn()
         .then(res => {
+          setLoading(false)
           console.log('google', res);
         })
-        .catch(err => console.log(err))
+        .catch(err => {
+          setLoading(false)
+          console.log(err)
+        })
     }
   }
+  if (user) {
+    return <Navigate to={location?.state || '/'} />
+  }
   return (
-    
+
     <section className='bg_add_light bg_add_dark min-h-screen grid items-center'>
       <div className='container mx-auto grid grid-cols-2'>
         <div className='bg-[#222831] dark:bg-[#DFD0B8] px-20 flex flex-col justify-center items-center'>

@@ -16,12 +16,12 @@ body{
 }
 
 a.active{
-  @apply bg-[#262962] text-white;
-}
-[data-theme="dark"] a.active{
-  @apply bg-[#D9D69D] text-[#262962];
+  @apply text-[#262962] font-bold underline-offset-4 underline rounded-none;
 }
 
+[data-theme="dark"] a.active{
+  @apply text-[#D9D69D];
+}
 .carousel .control-dots .dot{
   @apply size-3! rounded-sm! bg-[#262962]! dark:bg-white!;
 }

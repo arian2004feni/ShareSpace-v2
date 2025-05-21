@@ -5,11 +5,14 @@ import { signOut } from 'firebase/auth';
 import { auth } from '../../firebase/firebase-init';
 
 const Navbar = () => {
-  const { user } = use(AuthContext)
+  const { user, setLoading } = use(AuthContext)
 
   const logOut = () => {
+    setLoading(true)
     signOut(auth)
-      .then(() => { })
+      .then(() => {
+        setLoading(false)
+      })
       .catch(err => console.log(err))
   }
 
@@ -41,10 +44,10 @@ const Navbar = () => {
   </svg>;
 
   const links = <>
-    <li><NavLink to='/' className="">Home</NavLink></li>
-    <li><NavLink to='/add_roommate' className="">Add to Find Roommate</NavLink></li>
-    <li><NavLink to='/b' className="">Browse Listing</NavLink></li>
-    <li><NavLink to='/c' className="">My Listings</NavLink></li>
+    <li><NavLink to='/' className="p-0 px-1">Home</NavLink></li>
+    <li><NavLink to='/add_roommate' className="p-0 px-1">Add to Find Roommate</NavLink></li>
+    <li><NavLink to='/b' className="p-0 px-1">Browse Listing</NavLink></li>
+    <li><NavLink to='/c' className="p-0 px-1">My Listings</NavLink></li>
   </>
 
   return (
@@ -66,7 +69,7 @@ const Navbar = () => {
             <Link className="invert-0 dark:invert-100"><img src="img/logo.svg" alt="logo" className='h-12' /></Link>
           </div>
           <div className="navbar-center hidden lg:flex">
-            <ul className="menu menu-lg menu-horizontal px-1">
+            <ul className="menu space-x-4 **:hover:bg-transparent menu-lg menu-horizontal px-1">
               {links}
             </ul>
           </div>
@@ -92,7 +95,7 @@ const Navbar = () => {
             </>}
 
             {
-              !user && <ul className="menu menu-horizontal gap-4 px-1">
+              !user && <ul className="menu menu-horizontal py-0 gap-4 px-1">
                 <li><Link to='/login'
                   className="btn bg-transparent border-[#262962] dark:text-[#D9D69D] dark:border-[#D9D69D] text-[#262962] font-bold text-lg"
                 >Login</Link></li>
