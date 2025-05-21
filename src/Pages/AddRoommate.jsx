@@ -13,15 +13,14 @@ const AddRoommate = () => {
       headers: {
         'content-type': 'application/json'
       },
-      body:JSON.stringify(roomData)
+      body: JSON.stringify(roomData)
     })
-    .then(res=>res.json())
-    .then(data=>{
-      if(data.insertedId){
-        alert('successful')
-      }
-    })
-    
+      .then(res => res.json())
+      .then(data => {
+        if (data.insertedId) {
+          alert('successful')
+        }
+      })
   }
 
   return (
@@ -33,7 +32,7 @@ const AddRoommate = () => {
           <div className="space-y-8">
             <label className="floating-label">
               <span>Name </span>
-              <input required  type="text" name='name' placeholder="Name" className="input input-xl input_dark input_light" />
+              <input required type="text" name='name' placeholder="Name" className="input input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
               <span>Email </span>
@@ -74,7 +73,7 @@ const AddRoommate = () => {
               <span>Lifestyle Preferences</span>
               <input required type="text" name='lifestyle' placeholder="Lifestyle Preferences" className="input input-xl input_dark input_light" />
             </label>
-          <input type="submit" value="Add me" className='btn w-full btn-xl rounded-4xl btn-accent px-8' />
+            <input type="submit" value="Add me" className='btn w-full btn-xl rounded-4xl btn-accent px-8' />
           </div>
 
 
