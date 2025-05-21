@@ -12,8 +12,8 @@ const Hero = () => {
           stopOnHover={false}
           showArrows={false}
           showStatus={false}
-          transitionTime={1000}
-          interval={4000}>
+          transitionTime={1500}
+          interval={5000}>
           <div className="bg_interval from-[#FFFBDE] to-[#129990] dark:to-[#FFFBDE] dark:from-[#129990]">
             <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
             <div className="space-y-5 text-start">

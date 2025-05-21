@@ -1,69 +1,86 @@
-import React from 'react';
+import { useLoaderData } from "react-router";
 
 const AddRoommate = () => {
+  const roomsData = useLoaderData();
 
   const handleAddData = (e) => {
     e.preventDefault();
 
+    const form = e.target;
+    const formData = new FormData(form);
+    const roomData = Object.fromEntries(formData.entries())
+    console.log(roomData);
+
+    fetch('http://localhost:3000/to-let', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json'
+      },
+      body:JSON.stringify(roomData)
+    })
+    .then(res=>res.json())
+    .then(data=>{
+      if(data.insertedId){
+        alert('successful')
+      }
+    })
+    
   }
 
   return (
     <section className='gradient_bg py-10 min-h-screen'>
       <div className='container mx-auto'>
-        <h1 className='text-center text-5xl font-black'>Add Your Roommate from Spaceshare</h1>
+        <h1 className='text-center text-5xl font-black'>Add Sublet / To-let to Spaceshare {roomsData.length}</h1>
         <form onSubmit={handleAddData} className='bg-base-300 dark:bg-[#579BB1] mt-10 grid grid-cols-2 gap-20 p-10'>
-          <div className=''>
-            <div className="p-5 space-y-8">
-              
+
+          <div className="space-y-8">
             <label className="floating-label">
-              <span className=''>Title</span>
-              <input type="text" name='title' placeholder="Title" className="input input-xl input_dark input_light" />
+              <span>Name </span>
+              <input required  type="text" name='name' placeholder="Name" className="input input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
-              <span className=''>Description</span>
-              <input type="text" name='description' placeholder="Description" className="input input-xl input_dark input_light" />
+              <span>Email </span>
+              <input required type="email" name='email' placeholder="Email" className="input input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
-              <span className=''>Availability</span>
-              <input type="text" name='availability' placeholder="Availability" className="input input-xl input_dark input_light" />
+              <span>Location</span>
+              <input required type="text" name='location' placeholder="Location" className="input input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
-              <span className=''>Rent Amount</span>
-              <input type="number" name='amount' placeholder="Rent Amount" className="input input-xl input_dark input_light" />
+              <span>Availability</span>
+              <input required type="text" name='availability' placeholder="Availability" className="input input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
-              <span className=''>Room Type</span>
-              <input type="text" name='type' placeholder="Room Type" className="input input-xl input_dark input_light" />
+              <span>Contact</span>
+              <input required type="tel" name='contact' placeholder="Contact" className="input input-xl input_dark input_light" />
             </label>
-            <label className="floating-label">
-              <span className=''>Lifestyle Preferences</span>
-              <input type="text" name='lifestyle' placeholder="Lifestyle Preferences" className="input input-xl input_dark input_light" />
-            </label>
-            </div>
           </div>
-          <div className=''>
-            <div className="p-5 pr-0 space-y-8">
-              <label className="floating-label">
-              <span className=''>Name </span>
-              <input type="text" name='name' placeholder="Name" className="input input-xl input_dark input_light" />
+
+          <div className="space-y-8">
+            <label className="floating-label">
+              <span>Title</span>
+              <input required type="text" name='title' placeholder="Title" className="input input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
-              <span className=''>Email </span>
-              <input type="email" name='email' placeholder="Email" className="input input-xl input_dark input_light" />
+              <span>Description</span>
+              <input required type="text" name='description' placeholder="Description" className="input input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
-              <span className=''>Location</span>
-              <input type="text" name='location' placeholder="Location" className="input input-xl input_dark input_light" />
+              <span>Rent Amount</span>
+              <input required type="number" name='amount' placeholder="Rent Amount" className="input input-xl input_dark input_light" />
             </label>
             <label className="floating-label">
-              <span className=''>Contact</span>
-              <input type="tel" name='contact' placeholder="Contact" className="input input-xl input_dark input_light" />
+              <span>Room Type</span>
+              <input required type="text" name='type' placeholder="Room Type" className="input input-xl input_dark input_light" />
             </label>
-            
-            <input type="submit" value="Add me" className='btn w-full btn-xl rounded-4xl btn-accent px-8' />
-            </div>
+            <label className="floating-label">
+              <span>Lifestyle Preferences</span>
+              <input required type="text" name='lifestyle' placeholder="Lifestyle Preferences" className="input input-xl input_dark input_light" />
+            </label>
+          <input type="submit" value="Add me" className='btn w-full btn-xl rounded-4xl btn-accent px-8' />
           </div>
-          
+
+
         </form>
       </div>
     </section>

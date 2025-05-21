@@ -4,8 +4,8 @@ import { Link } from 'react-router';
 const SignIn = () => {
   return (
     <section className='bg_add_light bg_add_dark min-h-screen grid items-center'>
-      <div className='container mx-auto grid grid-cols-2'>
-        <div className='bg-[#222831] dark:bg-[#DFD3C3] px-20 flex flex-col justify-center items-center'>
+      <div className='container mx-auto grid grid-cols-2 py-10'>
+        <div className='bg-[#222831] dark:bg-[#DFD3C3] flex flex-col justify-center items-center'>
           <img src="img/logo.svg" alt="logo" className='p-3 h-20 dark:invert-0 invert rounded-4xl' />
           <h3 className='text-white dark:text-black my-5 text-5xl font-bold'>Don't waste you time</h3>
           <p className='text-white/60 dark:text-black text-2xl w-lg mb-10 text-center'>Sign In with social links are easy and most recommended</p>
@@ -15,26 +15,26 @@ const SignIn = () => {
             Sign in with Google
           </button>
         </div>
-        <div className='bg-[#DFD3C3] dark:bg-[#222831] px-20 py-40'>
+        <div className='bg-[#DFD3C3] dark:bg-[#222831] p-20'>
           <h2 className='text-6xl font-semibold'>Create your account</h2>
           <p className='text-2xl my-8'>Before you get started, you must login or register if you don't already have an account.</p>
           <form className='space-y-4 mb-4'>
-            <label className="floating-label">
-              <span>Username</span>
-              <input type="text" placeholder="Enter your username" className="input input-xl w-full" />
-            </label>
-            <label className="floating-label">
-              <span>PhotoURL</span>
-              <input type="text" placeholder="Enter your photoURL" className="input input-xl w-full" />
-            </label>
-            <label className="floating-label">
-              <span>Email</span>
-              <input type="email" placeholder="Enter your email address" className="input input-xl w-full" />
-            </label>
-            <label className="floating-label">
-              <span>Password</span>
-              <input type="password" placeholder="Enter your password" className="input input-xl w-full" />
-            </label>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend text-xl">Username</legend>
+              <input required name='name' type="text" className="input input-xl w-full" placeholder="Enter your username" />
+            </fieldset>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend text-xl">PhotoURL</legend>
+              <input required name='photo' type="text" className="input input-xl w-full" placeholder="Enter your photo URL" />
+            </fieldset>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend text-xl">Email</legend>
+              <input required name='email' type="email" className="input input-xl w-full" placeholder="Enter your email address" />
+            </fieldset>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend text-xl">Password</legend>
+              <input required name='password' type="password" className="input input-xl w-full" placeholder="Enter your password" />
+            </fieldset>
             <input type="submit" value="Create my account" className='btn btn-xl btn-block bg-[#222831] text-white dark:bg-[#DFD3C3] dark:text-[#222831] px-10 col-span-2' />
           </form>
           <Link to='/login' className='text-xl font-bold mt-4'>Already have an account?</Link>
