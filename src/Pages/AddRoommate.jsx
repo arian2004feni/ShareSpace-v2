@@ -1,7 +1,4 @@
-import { useLoaderData } from "react-router";
-
 const AddRoommate = () => {
-  const roomsData = useLoaderData();
 
   const handleAddData = (e) => {
     e.preventDefault();
@@ -30,7 +27,7 @@ const AddRoommate = () => {
   return (
     <section className='gradient_bg py-10 min-h-screen'>
       <div className='container mx-auto'>
-        <h1 className='text-center text-5xl font-black'>Add Sublet / To-let to Spaceshare {roomsData.length}</h1>
+        <h1 className='text-center text-5xl font-black'>Add Sublet / To-let to Spaceshare</h1>
         <form onSubmit={handleAddData} className='bg-base-300 dark:bg-[#579BB1] mt-10 grid grid-cols-2 gap-20 p-10'>
 
           <div className="space-y-8">

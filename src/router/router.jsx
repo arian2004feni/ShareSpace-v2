@@ -16,8 +16,7 @@ export const router = createBrowserRouter([
       },
       {
         path: '/add_roommate',
-        Component: AddRoommate,
-        loader: ()=>fetch('http://localhost:3000/to-let')
+        Component: AddRoommate
       },
       {
         path: '/login',
