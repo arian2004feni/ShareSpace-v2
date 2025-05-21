@@ -1,5 +1,5 @@
 import { use } from "react";
-import { AuthContext } from "../Context/AuthContext";
+import { AuthContext } from "../../Context/AuthContext";
 
 const AddRoommate = () => {
 
@@ -10,9 +10,21 @@ const AddRoommate = () => {
   const handleAddData = (e) => {
     e.preventDefault();
 
-    const form = e.target;
-    const formData = new FormData(form);
-    const roomData = Object.fromEntries(formData.entries())
+    // const form = e.target;
+    // const formData = new FormData(form);
+    // const roomData = Object.fromEntries(formData.entries())
+    const roomData = {
+    title: "Looking for a roommate in NYC",
+    location: "New York City, NY",
+    rent: 1200,
+    roomType: "Single",
+    lifestyle: "No pets, Non-smoker, Early riser",
+    description: "Looking for a clean and quiet roommate in Manhattan.",
+    contact: "123-456-7890",
+    availability: "available",
+    email: user.email,
+    name: user.displayName,
+  }
     console.log(roomData);
 
     fetch('http://localhost:3000/to-let', {

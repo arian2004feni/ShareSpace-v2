@@ -1,12 +1,13 @@
-import React from 'react';
 import Hero from '../components/Home/Hero';
-import LoadingPage from './LoadingPage';
+import Featured from '../components/Home/Featured';
+import { useLoaderData } from 'react-router';
 
 const Home = () => {
+  const posts = useLoaderData()
   return (
     <>
-    <LoadingPage></LoadingPage>
       <Hero />
+      <Featured posts={posts} />
     </>
   );
 };
