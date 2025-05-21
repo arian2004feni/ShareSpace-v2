@@ -1,9 +1,17 @@
 import { use, useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../../Context/AuthContext';
+import { signOut } from 'firebase/auth';
+import { auth } from '../../firebase/firebase-init';
 
 const Navbar = () => {
   const { user } = use(AuthContext)
+
+  const logOut = () => {
+    signOut(auth)
+      .then(() => { })
+      .catch(err => console.log(err))
+  }
 
   const [theme, setTheme] = useState("light");
 
@@ -67,20 +75,21 @@ const Navbar = () => {
               {theme === "dark" ? light : dark}
             </button>
 
-            {
-              user && <>
-                <div tabIndex={0} role="button" className="btn btn-lg btn-ghost btn-circle avatar mr-4" title={user.displayName}>
+
+            {user && <>
+              <button tabIndex={0} role="button" className="btn btn-lg mr-4 btn-ghost btn-circle avatar" title={user.displayName}>
+                <div className="avatar avatar-online">
                   <div className="rounded-full">
-                    <img
-                      alt="Tailwind CSS Navbar component"
-                      src={user.photoURL} />
+                    <img src={user.photoURL} onError={(e) => { e.target.src = "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" }} className='size-10' />
                   </div>
                 </div>
-                <button
-                  className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-semibold text-lg"
-                >Logout</button>
-              </>
-            }
+              </button>
+              <button
+                onClick={logOut}
+                className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-semibold text-lg"
+              >Logout</button>
+
+            </>}
 
             {
               !user && <ul className="menu menu-horizontal gap-4 px-1">
