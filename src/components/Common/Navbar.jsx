@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../../Context/AuthContext';
 
 const Navbar = () => {
+  const { user } = use(AuthContext)
+
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
@@ -64,14 +67,31 @@ const Navbar = () => {
               {theme === "dark" ? light : dark}
             </button>
 
-            <ul className="menu menu-horizontal gap-4 px-1">
-              <li><Link to='/login'
-                className="btn bg-transparent border-[#262962] dark:text-[#D9D69D] dark:border-[#D9D69D] text-[#262962] font-bold text-lg"
-              >Login</Link></li>
-              <li><Link to='/register'
-                className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-bold text-lg"
-              >Signup</Link></li>
-            </ul>
+            {
+              user && <>
+                <div tabIndex={0} role="button" className="btn btn-lg btn-ghost btn-circle avatar mr-4" title={user.displayName}>
+                  <div className="rounded-full">
+                    <img
+                      alt="Tailwind CSS Navbar component"
+                      src={user.photoURL} />
+                  </div>
+                </div>
+                <button
+                  className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-semibold text-lg"
+                >Logout</button>
+              </>
+            }
+
+            {
+              !user && <ul className="menu menu-horizontal gap-4 px-1">
+                <li><Link to='/login'
+                  className="btn bg-transparent border-[#262962] dark:text-[#D9D69D] dark:border-[#D9D69D] text-[#262962] font-bold text-lg"
+                >Login</Link></li>
+                <li><Link to='/register'
+                  className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-bold text-lg"
+                >Signup</Link></li>
+              </ul>
+            }
           </div>
         </div>
       </div>
