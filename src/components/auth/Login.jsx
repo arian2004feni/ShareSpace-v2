@@ -6,7 +6,7 @@ const Login = () => {
     
     <section className='bg_add_light bg_add_dark min-h-screen grid items-center'>
       <div className='container mx-auto grid grid-cols-2'>
-        <div className='bg-[#332D56] dark:bg-[#EFEEEA] px-20 flex flex-col justify-center items-center'>
+        <div className='bg-[#222831] dark:bg-[#DFD0B8] px-20 flex flex-col justify-center items-center'>
           <img src="img/logo.svg" alt="logo" className='p-3 h-20 dark:invert-0 invert rounded-4xl' />
           <h3 className='text-white dark:text-black my-5 text-5xl font-bold'>Don't waste you time</h3>
           <p className='text-white/60 dark:text-black text-2xl w-lg mb-10 text-center'>Sign In with social links are easy and most recommended</p>
@@ -16,7 +16,7 @@ const Login = () => {
             Login with Google
           </button>
         </div>
-        <div className='bg-[#EFEEEA] dark:bg-[#332D56] px-20 py-40'>
+        <div className='bg-[#DFD0B8] dark:bg-[#222831] px-20 py-40'>
           <h2 className='text-6xl font-semibold'>Login</h2>
           <p className='text-2xl my-8'>Before you get started, you must login or register if you don't already have an account.</p>
           <form>
@@ -28,7 +28,7 @@ const Login = () => {
               <p className="fieldset-legend text-xl flex justify-between"><span>Password</span> <span>Forget password?</span></p>
               <input required name='email' type="password" className="input input-xl w-full" placeholder="Enter your password" />
             </fieldset>
-            <input type="submit" value="Login" className='btn btn-xl btn-block bg-[#332D56] text-white dark:bg-[#EFEEEA] dark:text-[#332D56] px-10 col-span-2 my-6' />
+            <input type="submit" value="Login" className='btn btn-xl btn-block bg-[#222831] text-white dark:bg-[#DFD0B8] dark:text-[#222831] px-10 col-span-2 my-6' />
           </form>
           <Link to='/register' className='text-xl font-bold mt-4'>Create an account?</Link>
         </div>
