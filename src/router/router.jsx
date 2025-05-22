@@ -9,6 +9,7 @@ import AddRoommate from "../components/private/AddRoommate";
 import BrowseListing from "../Pages/BrowseListing";
 import MyListing from "../components/private/MyListing";
 import Details from "../components/private/Details";
+import Update from "../components/private/Update";
 
 export const router = createBrowserRouter([
   {
@@ -39,12 +40,17 @@ export const router = createBrowserRouter([
       },
       {
         path: '/my-listing/:id',
-        Component: MyListing,
+        element: <PrivateRouter><MyListing /></PrivateRouter>,
         loader: ({params}) => fetch(`http://localhost:3000/to-let/user/${params.id}`)
       },
       {
         path: '/details/:id',
-        Component: Details,
+        element: <PrivateRouter><Details /></PrivateRouter>,
+        loader: ({params}) => fetch(`http://localhost:3000/to-let/id/${params.id}`)
+      },
+      {
+        path: '/update/:id',
+        element: <PrivateRouter><Update /></PrivateRouter>,
         loader: ({params}) => fetch(`http://localhost:3000/to-let/id/${params.id}`)
       }
     ]

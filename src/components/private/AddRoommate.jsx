@@ -88,7 +88,7 @@ const AddRoommate = () => {
                 <option value='shared'>Shared</option>
               </select>
             </label>
-            </div>
+          </div>
 
           <div className="space-y-8">
             <label className="floating-label">
@@ -111,8 +111,8 @@ const AddRoommate = () => {
               <span>Contact</span>
               <input required type="tel" name='contact' placeholder="Contact" className="input input-xl input_dark input_light" />
             </label>
-            <input type="submit" value="Add me" className='btn w-full btn-xl rounded-4xl btn-accent px-8' />
           </div>
+          <input type="submit" value="Add me" className='btn w-full btn-xl rounded-4xl btn-accent px-8 col-span-2' />
 
 
 

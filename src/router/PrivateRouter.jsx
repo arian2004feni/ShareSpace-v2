@@ -6,13 +6,13 @@ import LoadingPage from '../Pages/LoadingPage';
 const PrivateRouter = ({children}) => {
   const {user, loading} = use(AuthContext)
   const location = useLocation();
-  console.log(location);
 
   if(loading){
     return;
   }
 
   if(!user){
+    console.log(location);
     return <Navigate to='/login' state={location?.state}></Navigate>
   }
 

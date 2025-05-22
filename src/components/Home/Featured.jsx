@@ -26,7 +26,6 @@ const Featured = ({ posts }) => {
 
   const available = posts.filter(p => p.availability == "available")
 
-  // console.log(posts);
   return (
     <section className='py-20 bg-base-300'>
       <div className="container mx-auto">

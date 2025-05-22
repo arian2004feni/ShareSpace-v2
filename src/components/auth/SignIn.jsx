@@ -87,7 +87,7 @@ const SignIn = () => {
             </fieldset>
             <fieldset className="fieldset">
               <legend className="fieldset-legend text-xl">Password</legend>
-              <input required minlength="6"
+              <input required minLength="6"
                 pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
                 title="Must be at least 6 characters, including lowercase and uppercase letter"
                 name='password' type="password"

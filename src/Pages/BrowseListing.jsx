@@ -24,7 +24,7 @@ const BrowseListing = () => {
   const posts = useLoaderData();
   return (
     <div>
-      <div className='container mx-auto px-5 mt-12 mb-28'>
+      <div className='container mx-auto px-5 pt-12 mb-28'>
         <h1 className='text-center text-3xl font-bold mb-10'>Available Rooms</h1>
         <div className="overflow-x-auto">
           <table className="table border border-base-300">
