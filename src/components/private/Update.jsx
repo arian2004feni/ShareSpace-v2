@@ -6,7 +6,7 @@ const Update = () => {
 
   const {user} = use(AuthContext)
   const post = useLoaderData();
-  // console.log(post);
+  console.log(post.likeCount);
 
 
 
@@ -16,9 +16,9 @@ const Update = () => {
     const target = e.target;
     const form = new FormData(target);
     const formData = Object.fromEntries(form.entries())
-    const likeCount = 0;
+    const likeCount = post.likeCount;
     const roomData = { ...formData, likeCount }
-    console.log(roomData);
+    // console.log(roomData);
 
     fetch(`http://localhost:3000/to-let/id/${post._id}`, {
       method: 'PUT',
