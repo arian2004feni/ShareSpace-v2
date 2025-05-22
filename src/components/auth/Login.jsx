@@ -62,7 +62,11 @@ const Login = () => {
             </fieldset>
             <fieldset className="fieldset">
               <p className="fieldset-legend text-xl flex justify-between"><span>Password</span> <span>Forget password?</span></p>
-              <input required name='password' type="password" className="input input-xl w-full" placeholder="Enter your password" />
+              <input required minlength="6"
+                pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+                title="Must be at least 6 characters, including lowercase and uppercase letter"
+                name='password' type="password"
+                className="input input-xl w-full" placeholder="Enter your password" />
             </fieldset>
             <input type="submit" value="Login" className='btn btn-xl btn-block bg-[#222831] text-white dark:bg-[#DFD0B8] dark:text-[#222831] px-10 col-span-2 my-6' />
           </form>

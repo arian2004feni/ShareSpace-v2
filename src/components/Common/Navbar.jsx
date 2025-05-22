@@ -48,7 +48,7 @@ const Navbar = () => {
     <li><NavLink to='/' className="p-0 px-1">Home</NavLink></li>
     <li><NavLink to='/add_roommate' className="p-0 px-1">Add to Find Roommate</NavLink></li>
     <li><NavLink to='/listing' className="p-0 px-1">Browse Listing</NavLink></li>
-    <li><NavLink to='/my-listing' className="p-0 px-1">My Listings</NavLink></li>
+    <li><NavLink to={`/my-listing/${user?.email}`} className="p-0 px-1">My Listings</NavLink></li>
   </>
 
   return (
@@ -67,7 +67,7 @@ const Navbar = () => {
               </ul>
             </div>
             {/* <Link className=""><img src="img/image.png" alt="logo" className='h-12' /></Link> */}
-            <Link className="invert-0 dark:invert-100"><img src="img/logo.svg" alt="logo" className='h-12' /></Link>
+            <Link className="invert-0 dark:invert-100"><img src="/img/logo.svg" alt="logo" className='h-12' /></Link>
           </div>
           <div className="navbar-center hidden lg:flex">
             <ul className="menu space-x-4 **:hover:bg-transparent menu-lg menu-horizontal px-1">
@@ -84,7 +84,6 @@ const Navbar = () => {
               <button tabIndex={0} role="button"
                 className="btn btn-lg mr-4 btn-ghost btn-circle avatar"
                 data-tooltip-id="my-tooltip"
-                data-tooltip-content={user.displayName}
                 data-tooltip-place="top">
                 <div className="avatar avatar-online">
                   <div className="rounded-full">
@@ -92,12 +91,15 @@ const Navbar = () => {
                   </div>
                 </div>
               </button>
+
               <button
                 onClick={logOut}
                 className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-semibold text-lg"
               >Logout</button>
 
             </>}
+
+
 
             {
               !user && <ul className="menu menu-horizontal py-0 gap-4 px-1">
@@ -108,7 +110,15 @@ const Navbar = () => {
                   className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-bold text-lg"
                 >Signup</Link></li>
               </ul>
-            }<Tooltip id="my-tooltip" className='z-50' />
+            }
+            {
+              user && <Tooltip id="my-tooltip" className='z-50'>
+                <p className='flex flex-col mx-auto'>
+                  <span>{user?.displayName}</span>
+                  {user?.email}
+                </p>
+              </Tooltip>
+            }
           </div>
         </div>
       </div>

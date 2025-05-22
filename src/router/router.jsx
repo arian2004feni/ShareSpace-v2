@@ -34,15 +34,18 @@ export const router = createBrowserRouter([
       },
       {
         path: '/listing',
-        Component: BrowseListing
+        Component: BrowseListing,
+        loader: () => fetch('http://localhost:3000/to-let')
       },
       {
-        path: '/my-listing',
-        Component: MyListing
+        path: '/my-listing/:id',
+        Component: MyListing,
+        loader: ({params}) => fetch(`http://localhost:3000/to-let/user/${params.id}`)
       },
       {
-        path: '/details',
-        Component: Details
+        path: '/details/:id',
+        Component: Details,
+        loader: ({params}) => fetch(`http://localhost:3000/to-let/id/${params.id}`)
       }
     ]
   },

@@ -87,7 +87,11 @@ const SignIn = () => {
             </fieldset>
             <fieldset className="fieldset">
               <legend className="fieldset-legend text-xl">Password</legend>
-              <input required name='password' type="password" className="input input-xl w-full" placeholder="Enter your password" />
+              <input required minlength="6"
+                pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+                title="Must be at least 6 characters, including lowercase and uppercase letter"
+                name='password' type="password"
+                className="input input-xl w-full" placeholder="Enter your password" />
             </fieldset>
             <input type="submit" value="Create my account" className='btn btn-xl btn-block bg-[#222831] text-white dark:bg-[#DFD3C3] dark:text-[#222831] px-10 col-span-2' />
           </form>
