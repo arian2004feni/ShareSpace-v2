@@ -20,8 +20,8 @@ const Update = () => {
     const roomData = { ...formData, likeCount }
     console.log(roomData);
 
-    fetch('http://localhost:3000/to-let', {
-      method: 'POST',
+    fetch(`http://localhost:3000/to-let/id/${post._id}`, {
+      method: 'PUT',
       headers: {
         'content-type': 'application/json'
       },
@@ -29,28 +29,14 @@ const Update = () => {
     })
       .then(res => res.json())
       .then(data => {
-        if (data.insertedId) {
+        console.log(data);
+        if (data.modifiedCount) {
           alert('successful')
+        } else{
+          alert('not')
         }
       })
   }
-
-  /*
-  {
-    "_id": "682e50458fcb67eb847b4e1e",
-    "title": "Room available near Dhanmondi 27",
-    "location": "Dhanmondi, Dhaka",
-    "rent": 8500,
-    "roomType": "Single",
-    "lifestyle": "No Smoking, Pets Allowed",
-    "description": "Barir kachhe bus stop, porashona friendly environment. Room ta onek boro ebong alo asey sobsomoy.",
-    "contact": "01711111111",
-    "likeCount": 0,
-    "availability": "available",
-    "email": "tanvir.dhaka@example.com",
-    "name": "Tanvir Hossain"
-  }
-*/
 
   return (
     <section className='gradient_bg py-10 min-h-screen'>
