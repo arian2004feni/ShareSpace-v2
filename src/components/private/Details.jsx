@@ -8,9 +8,10 @@ import toast, { Toaster } from 'react-hot-toast';
 
 const Details = () => {
   const post = useLoaderData();
-  const { user } = use(AuthContext)
+  const { user } = use(AuthContext);
   // console.log(post.likeCount);
-  const [like, setLike] = useState(post.likeCount)
+  const [like, setLike] = useState(post.likeCount);
+  const [liked, setLiked] = useState(false)
 
   const likeMe = (id) => {
 
@@ -26,6 +27,7 @@ const Details = () => {
         .then(res => res.json())
         .then(data => {
           setLike(like + 1)
+          setLiked(true)
           toast.success('Liked!')
         })
     } else {
@@ -66,12 +68,12 @@ const Details = () => {
               <p>
                 <span><span className='font-bold'>Room type:</span> {post.roomType}</span>
               </p>
-              <p className='mb-10'><span className='font-bold'>Lifestyle:</span> {post.lifestyle}</p>
-              <button onClick={() => likeMe(post._id)} className='mb-10 flex items-center text-2xl gap-2 btn btn-primary px-2'><BiLike className='text-4xl' /></button>
+              <p className='mb-2'><span className='font-bold'>Lifestyle:</span> {post.lifestyle}</p>
 
-              <p><span className='font-bold'>Name:</span> {post.name}</p>
-              <p><span className='font-bold'>Email:</span> {post.email}</p>
-              <p><span className='font-bold'>Contact:</span> {post.contact}</p>
+              <p><span className='font-bold text-xl'>Name:</span> {post.name}</p>
+              <p><span className='font-bold text-xl'>Email:</span> {post.email}</p>
+              <button onClick={() => likeMe(post._id)} className='my-5 flex items-center text-2xl gap-2 btn btn-primary px-2'><BiLike className='text-4xl' /></button>
+              {liked && <p><span className='font-bold text-xl'>Contact:</span> {post.contact}</p>}
               <Toaster/>
             </div>
           </div>
