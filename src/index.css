@@ -27,7 +27,7 @@ a.active{
 }
 
 .bg_interval{
-  @apply bg-gradient-to-r from-70% to-30% via-transparent ;
+  @apply xl:bg-gradient-to-r bg-gradient-to-t xl:from-70% from-50% xl:to-30% to-50% via-transparent ;
 }
 
 .bg_form{

@@ -1,10 +1,13 @@
 import React, { use } from 'react';
-import { Link, Navigate } from 'react-router';
+import { Link, Navigate, useNavigate } from 'react-router';
 import { AuthContext } from '../../Context/AuthContext';
 import { updateProfile } from 'firebase/auth';
+import Swal from 'sweetalert2';
+import { getFirebaseAuthErrorMessage } from '../../getFirebaseAuthErrorMessage';
 
 const SignIn = () => {
   const { createUser, googleSignIn, user, setLoading } = use(AuthContext);
+  const navigate = useNavigate();
 
   const handleCreateUser = (e) => {
     e.preventDefault();
@@ -25,15 +28,30 @@ const SignIn = () => {
           updateProfile(res.user, userInfo)
             .then(() => {
               setLoading(false)
+              navigate('/')
             })
             .catch(err => {
-              console.log(err)
               setLoading(false)
+              const message = getFirebaseAuthErrorMessage(err.code);
+              Swal.fire({
+                title: message,
+                icon: "error",
+                showConfirmButton: false,
+                timer: 1500
+              });
             })
         })
         .catch(err => {
-          console.log(err)
+
           setLoading(false)
+          const message = getFirebaseAuthErrorMessage(err.code);
+          Swal.fire({
+            title: message,
+            icon: "error",
+            showConfirmButton: false,
+            timer: 1500
+          });
+
         })
     }
   }
@@ -43,17 +61,24 @@ const SignIn = () => {
       googleSignIn()
         .then(res => {
           setLoading(false)
+          navigate('/')
           console.log('google', res);
         })
         .catch(err => {
-          console.log(err)
           setLoading(false)
+          const message = getFirebaseAuthErrorMessage(err.code);
+          Swal.fire({
+            title: message,
+            icon: "error",
+            showConfirmButton: false,
+            timer: 1500
+          });
         })
     }
   }
 
   if (user) {
-    return <Navigate to={location?.state || '/'} />
+    return <Navigate to={'/'} />
   }
 
   return (

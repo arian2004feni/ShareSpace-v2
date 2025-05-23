@@ -1,12 +1,14 @@
 import { use } from "react";
 import { AuthContext } from "../../Context/AuthContext";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
+import Swal from "sweetalert2";
 
 const Update = () => {
 
-  const {user} = use(AuthContext)
+  const { user } = use(AuthContext)
   const post = useLoaderData();
-  console.log(post.likeCount);
+  // console.log(post.likeCount);
+  const navigate = useNavigate();
 
 
 
@@ -31,16 +33,30 @@ const Update = () => {
       .then(data => {
         console.log(data);
         if (data.modifiedCount) {
-          alert('successful')
-        } else{
-          alert('not')
+          Swal.fire({
+            icon: "success",
+            title: "Successfully Updated the post",
+            showConfirmButton: false,
+            timer: 1500
+          });
+          setTimeout(()=>{
+            navigate(`/my-listing/${user.email}`)
+          }, 500)
+        
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Please update your post",
+            showConfirmButton: false,
+            timer: 1500
+          });
         }
       })
   }
 
   return (
     <section className='gradient_bg py-10 min-h-screen'>
-      <div className='container mx-auto'>
+      <div className='container mx-auto px-8'>
         <h1 className='text-center text-5xl font-black'>Update Post</h1>
         <form onSubmit={handleUpdateData} className='bg-base-300 dark:bg-[#579BB1] mt-10 grid grid-cols-2 gap-20 p-10'>
 
@@ -63,7 +79,7 @@ const Update = () => {
             </label> */}
             <label className="select select-xl pl-3! input_dark input_light">
               {/* <label className="label border-r-0!">Availability</label> */}
-              <select required name="availability" defaultValue={post.availability}>
+              <select required name="availability" defaultValue={post.availability} className="*:bg-base-100">
                 <option value='' disabled={true}>Availability :</option>
                 <option value='available'>Available</option>
                 <option value='not available'>Not Available</option>
@@ -71,13 +87,13 @@ const Update = () => {
             </label>
             <label className="select select-xl pl-3! input_dark input_light">
               {/* <label className="label border-r-0!">Availability</label> */}
-              <select required name="roomType" defaultValue={post.roomType}>
+              <select required name="roomType" defaultValue={post.roomType} className="*:bg-base-100">
                 <option value='' disabled={true}>Room Type :</option>
                 <option value='single'>Single</option>
                 <option value='shared'>Shared</option>
               </select>
             </label>
-            </div>
+          </div>
 
           <div className="space-y-8">
             <label className="floating-label">
@@ -101,7 +117,7 @@ const Update = () => {
               <input defaultValue={post.contact} required type="tel" name='contact' placeholder="Contact" className="input input-xl input_dark input_light" />
             </label>
           </div>
-            <input type="submit" value="Add me" className='btn col-span-2 w-full btn-xl rounded-4xl btn-accent px-8' />
+          <input type="submit" value="Add me" className='btn col-span-2 w-full btn-xl rounded-4xl btn-accent px-8' />
 
 
 

@@ -1,9 +1,12 @@
 import { use } from "react";
 import { AuthContext } from "../../Context/AuthContext";
+import Swal from "sweetalert2";
+import { useNavigate } from "react-router";
 
 const AddRoommate = () => {
 
-  const { user } = use(AuthContext)
+  const { user } = use(AuthContext);
+  const navigate = useNavigate();
 
 
 
@@ -27,31 +30,22 @@ const AddRoommate = () => {
       .then(res => res.json())
       .then(data => {
         if (data.insertedId) {
-          alert('successful')
+          Swal.fire({
+            icon: "success",
+            title: "Successfully Added the post",
+            showConfirmButton: false,
+            timer: 1500
+          });
+          setTimeout(()=>{
+            navigate(`/my-listing/${user.email}`)
+          }, 500)
         }
       })
   }
 
-  /*
-  {
-    "_id": "682e50458fcb67eb847b4e1e",
-    "title": "Room available near Dhanmondi 27",
-    "location": "Dhanmondi, Dhaka",
-    "rent": 8500,
-    "roomType": "Single",
-    "lifestyle": "No Smoking, Pets Allowed",
-    "description": "Barir kachhe bus stop, porashona friendly environment. Room ta onek boro ebong alo asey sobsomoy.",
-    "contact": "01711111111",
-    "likeCount": 0,
-    "availability": "available",
-    "email": "tanvir.dhaka@example.com",
-    "name": "Tanvir Hossain"
-  }
-*/
-
   return (
     <section className='gradient_bg py-10 min-h-screen'>
-      <div className='container mx-auto'>
+      <div className='container mx-auto px-8'>
         <h1 className='text-center text-5xl font-black'>Add Sublet / To-let to Spaceshare</h1>
         <form onSubmit={handleAddData} className='bg-base-300 dark:bg-[#579BB1] mt-10 grid grid-cols-2 gap-20 p-10'>
 
@@ -74,7 +68,7 @@ const AddRoommate = () => {
             </label> */}
             <label className="select select-xl pl-3! input_dark input_light">
               {/* <label className="label border-r-0!">Availability</label> */}
-              <select required name="availability" defaultValue=''>
+              <select required name="availability" defaultValue='' className="*:bg-base-100">
                 <option value='' disabled={true}>Availability :</option>
                 <option value='available'>Available</option>
                 <option value='not available'>Not Available</option>
@@ -82,7 +76,7 @@ const AddRoommate = () => {
             </label>
             <label className="select select-xl pl-3! input_dark input_light">
               {/* <label className="label border-r-0!">Availability</label> */}
-              <select required name="roomType" defaultValue=''>
+              <select required name="roomType" defaultValue='' className="*:bg-base-100">
                 <option value='' disabled={true}>Room Type :</option>
                 <option value='single'>Single</option>
                 <option value='shared'>Shared</option>
@@ -109,7 +103,7 @@ const AddRoommate = () => {
             </label>
             <label className="floating-label">
               <span>Contact</span>
-              <input required type="tel" name='contact' placeholder="Contact" className="input input-xl input_dark input_light" />
+              <input required type="number" name='contact' placeholder="Contact" className="input input-xl input_dark input_light" />
             </label>
           </div>
           <input type="submit" value="Add me" className='btn w-full btn-xl rounded-4xl btn-accent px-8 col-span-2' />

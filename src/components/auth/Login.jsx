@@ -1,9 +1,13 @@
 import React, { use } from 'react';
-import { Link, Navigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../Context/AuthContext';
+import { getFirebaseAuthErrorMessage } from '../../getFirebaseAuthErrorMessage';
+import Swal from 'sweetalert2';
 
 const Login = () => {
   const { signInUser, googleSignIn, user, setLoading } = use(AuthContext);
+  const navigate = useNavigate();
+  const location = useLocation();
 
 
   const handleSignIn = (e) => {
@@ -14,11 +18,19 @@ const Login = () => {
     signInUser(email, password)
       .then(res => {
         setLoading(false);
+        console.log(location);
+        navigate('/')
         console.log(res.user);
       })
       .catch(err => {
         setLoading(false)
-        console.log(err)
+        const message = getFirebaseAuthErrorMessage(err.code);
+        Swal.fire({
+          title: message,
+          icon: "error",
+          showConfirmButton: false,
+          timer: 1500
+        });
       })
   }
 
@@ -28,15 +40,22 @@ const Login = () => {
         .then(res => {
           setLoading(false)
           console.log('google', res);
+          navigate('/')
         })
         .catch(err => {
-          setLoading(false)
-          console.log(err)
-        })
+        setLoading(false)
+        const message = getFirebaseAuthErrorMessage(err.code);
+        Swal.fire({
+          title: message,
+          icon: "error",
+          showConfirmButton: false,
+          timer: 1500
+        });
+      })
     }
   }
   if (user) {
-    return <Navigate to={location?.state || '/'} />
+    return <Navigate to={'/'} />
   }
   return (
 

@@ -4,17 +4,40 @@ import { AuthContext } from '../../Context/AuthContext';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../firebase/firebase-init';
 import { Tooltip } from 'react-tooltip';
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
   const { user, setLoading } = use(AuthContext)
 
   const logOut = () => {
-    setLoading(true)
-    signOut(auth)
-      .then(() => {
-        setLoading(false)
-      })
-      .catch(err => console.log(err))
+
+    Swal.fire({
+      title: "Are you sure?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Delete"
+    }).then((result) => {
+      if (result.isConfirmed) {
+
+        setLoading(true)
+        signOut(auth)
+          .then(() => {
+            setLoading(false)
+            Swal.fire({
+              title: "Successfully Logged out!",
+              icon: "success",
+              showConfirmButton: false,
+              timer: 1500
+            });
+
+          })
+          .catch(err => console.log(err))
+      }
+    });
+
+
   }
 
   const [theme, setTheme] = useState("light");
@@ -45,16 +68,34 @@ const Navbar = () => {
   </svg>;
 
   const links = <>
-    <li><NavLink to='/' className="p-0 px-1">Home</NavLink></li>
-    <li><NavLink to='/add_roommate' className="p-0 px-1">Add to Find Roommate</NavLink></li>
-    <li><NavLink to='/listing' className="p-0 px-1">Browse Listing</NavLink></li>
-    <li><NavLink to={`/my-listing/${user?.email}`} className="p-0 px-1">My Listings</NavLink></li>
+    <li><NavLink to='/' className="lg:p-0 lg:px-1">Home</NavLink></li>
+    <li><NavLink to='/add_roommate' className="lg:p-0 lg:px-1">Add to Find Roommate</NavLink></li>
+    <li><NavLink to='/listing' className="lg:p-0 lg:px-1">Browse Listing</NavLink></li>
+    <li><NavLink to={`/my-listing/${user?.email}`} className="lg:p-0 lg:px-1">My Listings</NavLink></li>
+    <li className='sm:hidden'>
+      {
+        !user && <ul className="menu menu-horizontal py-0 gap-4 px-1">
+          <li><Link to='/login'
+            className="btn bg-transparent border-[#262962] dark:text-[#D9D69D] dark:border-[#D9D69D] text-[#262962] font-bold text-lg"
+          >Login</Link></li>
+          <li><Link to='/register'
+            className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-bold text-lg"
+          >Signup</Link></li>
+        </ul>
+      }
+      {user && <>
+        <button
+          onClick={logOut}
+          className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-semibold text-lg"
+        ><img src={user.photoURL} className='size-8 rounded-full mr-2'></img> Logout</button>
+      </>}
+    </li>
   </>
 
   return (
     <nav className=''>
       <div className="w-full shadow z-50">
-        <div className="navbar container mx-auto">
+        <div className="navbar container mx-auto px-8">
           <div className="navbar-start">
             <div className="dropdown">
               <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -62,7 +103,7 @@ const Navbar = () => {
               </div>
               <ul
                 tabIndex={0}
-                className="menu menu-sm dropdown-content rounded-box z-1 mt-3 w-52 p-2 shadow">
+                className="menu menu-lg *:py-2 bg-base-200 dropdown-content rounded-box z-1 mt-3 w-70 p-2 shadow">
                 {links}
               </ul>
             </div>
@@ -82,7 +123,7 @@ const Navbar = () => {
 
             {user && <>
               <button tabIndex={0} role="button"
-                className="btn btn-lg mr-4 btn-ghost btn-circle avatar"
+                className="btn max-sm:hidden btn-lg mr-4 btn-ghost btn-circle avatar"
                 data-tooltip-id="my-tooltip"
                 data-tooltip-place="top">
                 <div className="avatar avatar-online">
@@ -94,7 +135,7 @@ const Navbar = () => {
 
               <button
                 onClick={logOut}
-                className="btn bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-semibold text-lg"
+                className="btn max-sm:hidden bg-[#262962] border-[#262962] dark:bg-[#D9D69D] dark:text-[#262962] shadow-none text-white font-semibold text-lg"
               >Logout</button>
 
             </>}
@@ -102,7 +143,7 @@ const Navbar = () => {
 
 
             {
-              !user && <ul className="menu menu-horizontal py-0 gap-4 px-1">
+              !user && <ul className="menu max-sm:hidden menu-horizontal py-0 gap-4 px-1">
                 <li><Link to='/login'
                   className="btn bg-transparent border-[#262962] dark:text-[#D9D69D] dark:border-[#D9D69D] text-[#262962] font-bold text-lg"
                 >Login</Link></li>

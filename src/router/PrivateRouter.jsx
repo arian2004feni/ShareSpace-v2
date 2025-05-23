@@ -13,7 +13,7 @@ const PrivateRouter = ({children}) => {
 
   if(!user){
     console.log(location);
-    return <Navigate to='/login' state={location?.state}></Navigate>
+    return <Navigate to='/login'></Navigate>
   }
 
   return (children);

@@ -15,73 +15,73 @@ const Hero = () => {
           transitionTime={1500}
           interval={5000}>
           <div className="bg_interval from-[#FFFBDE] to-[#129990] dark:to-[#FFFBDE] dark:from-[#129990]">
-            <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
-            <div className="space-y-5 text-start">
-              <h1 className="text-6xl font-bold">We Find Your Perfect Roommates</h1>
-              <p className="text-base-content text-xl">
-                Things are never quite as scary when you've got a perfect Roommate.
+            <div className="container mx-auto px-10 flex flex-col-reverse xl:flex-row w-full items-center justify-between gap-8 py-16 sm:py-30">
+            <div className="space-y-5 max-xl:inline-flex flex-col items-center justify-center text-start">
+              <h1 className="md:text-6xl font-bold max-xl:w-xl max-sm:w-auto text-4xl max-xl:text-center">Find Your Ideal Roommate,</h1>
+              <p className="text-base-content text-xl max-md:text-center">
+                Life’s better when you share it with the right person.
               </p>
-              <button className="btn btn-primary">Get Started</button>
+              <div><button className="btn btn-primary">Get Started</button></div>
             </div>
-            <div className="w-7xl h-full flex items-center">
+            <div>
               <img
                 src="img/hero-1.jpg"
                 alt="Roommates matching"
-                className="w-full h-[600px] object-cover shadow-2xl"
+                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl h-[600px] object-cover shadow-2xl"
               />
             </div>
           </div>
           </div>
           <div className="bg_interval from-[#90D1CA] to-[#393E46] dark:to-[#90D1CA] dark:from-[#393E46]">
-            <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
-            <div className="space-y-5 text-start">
-              <h1 className="text-6xl font-bold">We Find Your Perfect Roommates</h1>
-              <p className="text-base-content text-xl">
-                Things are never quite as scary when you've got a perfect Roommate.
+            <div className="container mx-auto px-10 flex flex-col-reverse xl:flex-row w-full items-center justify-between gap-8 py-16 sm:py-30">
+            <div className="space-y-5 max-xl:inline-flex flex-col items-center justify-center text-start">
+              <h1 className="md:text-6xl font-bold max-xl:w-xl max-sm:w-auto text-4xl max-xl:text-center">The Smart Way to Share a Space</h1>
+              <p className="text-base-content text-xl max-md:text-center">
+                Everything’s easier with the right person by your side.
               </p>
-              <button className="btn btn-primary">Get Started</button>
+              <div><button className="btn btn-primary">Get Started</button></div>
             </div>
-            <div className="w-7xl h-full flex items-center">
+            <div>
               <img
                 src="img/hero-2.jpg"
                 alt="Roommates matching"
-                className="w-full h-[600px] object-cover object-top shadow-2xl"
+                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>
           </div>
           <div className="bg_interval from-[#EFEEEA] to-[#273F4F] dark:to-[#EFEEEA] dark:from-[#273F4F]">
-            <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
-            <div className="space-y-5 text-start">
-              <h1 className="text-6xl font-bold">We Find Your Perfect Roommates</h1>
-              <p className="text-base-content text-xl">
-                Things are never quite as scary when you've got a perfect Roommate.
+            <div className="container mx-auto px-10 flex flex-col-reverse xl:flex-row w-full items-center justify-between gap-8 py-16 sm:py-30">
+            <div className="space-y-5 max-xl:inline-flex flex-col items-center justify-center text-start">
+              <h1 className="md:text-6xl font-bold max-xl:w-xl max-sm:w-auto text-4xl max-xl:text-center">Roommate Hunting Made Easy for You</h1>
+              <p className="text-base-content text-xl max-md:text-center">
+                You focus on living — we’ll find who to share it with.
               </p>
-              <button className="btn btn-primary">Get Started</button>
+              <div><button className="btn btn-primary">Get Started</button></div>
             </div>
-            <div className="w-7xl h-full flex items-center">
+            <div>
               <img
                 src="img/hero-4.jpg"
                 alt="Roommates matching"
-                className="w-full h-[600px] object-cover object-top shadow-2xl"
+                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>
           </div>
           <div className="bg_interval from-[#F1EFEC] to-[#604652] dark:to-[#F1EFEC] dark:from-[#604652]">
-            <div className="container mx-auto flex flex-col lg:flex-row w-full items-center gap-8 py-30">
-            <div className="space-y-5 text-start">
-              <h1 className="text-6xl font-bold">We Find Your Perfect Roommates</h1>
-              <p className="text-base-content text-xl">
-                Things are never quite as scary when you've got a perfect Roommate.
+            <div className="container mx-auto px-10 flex flex-col-reverse xl:flex-row w-full items-center justify-between gap-8 py-16 sm:py-30">
+            <div className="space-y-5 max-xl:inline-flex flex-col items-center justify-center text-start">
+              <h1 className="md:text-6xl font-bold max-xl:w-xl max-sm:w-auto text-4xl max-xl:text-center">Making Roommate Smart & Simple</h1>
+              <p className="text-base-content text-xl max-md:text-center">
+                No stress, no guessing — just real roommate matches.
               </p>
-              <button className="btn btn-primary">Get Started</button>
+              <div><button className="btn btn-primary">Get Started</button></div>
             </div>
-            <div className="w-7xl h-full flex items-center">
+            <div>
               <img
                 src="img/hero-3.webp"
                 alt="Roommates matching"
-                className="w-full h-[600px] object-cover object-top shadow-2xl"
+                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>
