@@ -2,7 +2,7 @@ import React from 'react';
 
 const Footer = () => {
   return (
-    <div className='bg-base-300'>
+    <div className='bg-base-100'>
       <footer className="footer container mx-auto grid grid-cols-4 gap-x-10 items-center max-sm:grid-cols-1 max-lg:grid-cols-2 p-10">
         <aside className='py-6'>
           <img src="/img/logo.svg" alt="logo" className='h-20' />

@@ -13,13 +13,13 @@ const BrowseListing = () => {
   // FOR TESTING
   // const posts = []
   return (
-    <div>
-      <div className='container mx-auto px-5 pt-12 mb-28'>
+    <div className='bg-base-200'>
+      <div className='container pb-10 mx-auto px-5 pt-12 mb-28'>
         {
           posts.length > 0 ?
           <div className="overflow-x-auto">
               <h1 className='text-center text-3xl font-bold mb-10'>Available Rooms</h1>
-              <table className="table border border-base-300">
+              <table className="table bg-base-100 border border-base-300">
                 {/* head */}
                 <thead>
                   <tr>

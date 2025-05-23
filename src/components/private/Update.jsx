@@ -1,7 +1,7 @@
 import { use } from "react";
-import { AuthContext } from "../../Context/AuthContext";
 import { useLoaderData, useNavigate } from "react-router";
 import Swal from "sweetalert2";
+import { AuthContext } from "../../Context/AuthContext";
 
 const Update = () => {
 
@@ -22,7 +22,7 @@ const Update = () => {
     const roomData = { ...formData, likeCount }
     // console.log(roomData);
 
-    fetch(`http://localhost:3000/to-let/id/${post._id}`, {
+    fetch(`https://share-space-server.vercel.app/to-let/id/${post._id}`, {
       method: 'PUT',
       headers: {
         'content-type': 'application/json'

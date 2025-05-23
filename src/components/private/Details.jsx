@@ -1,10 +1,10 @@
 import { use, useState } from 'react';
+import toast, { Toaster } from 'react-hot-toast';
 import { BiLike } from 'react-icons/bi';
 import { FaCheckToSlot, FaHouseMedicalCircleXmark } from 'react-icons/fa6';
 import { HiArrowLeft } from 'react-icons/hi';
 import { Link, useLoaderData } from 'react-router';
 import { AuthContext } from '../../Context/AuthContext';
-import toast, { Toaster } from 'react-hot-toast';
 
 const Details = () => {
   const post = useLoaderData();
@@ -17,7 +17,7 @@ const Details = () => {
 
     if (post.email !== user.email) {
 
-      fetch(`http://localhost:3000/to-let/id/${id}`, {
+      fetch(`https://share-space-server.vercel.app/to-let/id/${id}`, {
         method: 'PATCH',
         headers: {
           'content-type': 'application/json'

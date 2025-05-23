@@ -1,12 +1,11 @@
-import { Link, useLoaderData } from 'react-router';
-import { FaArrowRight } from 'react-icons/fa6';
-import { RiSlideshowView } from 'react-icons/ri';
+import { useState } from 'react';
+import { BsDatabaseFillExclamation } from 'react-icons/bs';
 import { FaEdit } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
-import { useState } from 'react';
-import Swal from 'sweetalert2';
+import { RiSlideshowView } from 'react-icons/ri';
+import { Link, useLoaderData } from 'react-router';
 import { Tooltip } from 'react-tooltip';
-import { BsDatabaseFillExclamation } from 'react-icons/bs';
+import Swal from 'sweetalert2';
 
 const MyListing = () => {
 
@@ -28,7 +27,7 @@ const MyListing = () => {
       if (result.isConfirmed) {
 
 
-        fetch(`http://localhost:3000/to-let/id/${id}`, {
+        fetch(`https://share-space-server.vercel.app/to-let/id/${id}`, {
           method: 'DELETE'
         })
           .then(res => res.json())

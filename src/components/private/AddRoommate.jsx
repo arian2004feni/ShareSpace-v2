@@ -1,7 +1,7 @@
 import { use } from "react";
-import { AuthContext } from "../../Context/AuthContext";
-import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
+import Swal from "sweetalert2";
+import { AuthContext } from "../../Context/AuthContext";
 
 const AddRoommate = () => {
 
@@ -20,7 +20,7 @@ const AddRoommate = () => {
     const roomData = { ...formData, likeCount }
     console.log(roomData);
 
-    fetch('http://localhost:3000/to-let', {
+    fetch('https://share-space-server.vercel.app/to-let', {
       method: 'POST',
       headers: {
         'content-type': 'application/json'
