@@ -17,7 +17,7 @@ const Navbar = () => {
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Delete"
+      confirmButtonText: "LogOut"
     }).then((result) => {
       if (result.isConfirmed) {
 
@@ -94,21 +94,21 @@ const Navbar = () => {
 
   return (
     <nav className=''>
-      <div className="w-full shadow z-50">
-        <div className="navbar container mx-auto px-8">
-          <div className="navbar-start">
+      <div className="w-full fixed h-16 bg-base-100 shadow z-50">
+        <div className="navbar max-sm:py-0 container mx-auto sm:px-8">
+          <div className="navbar-start max-sm:h-full">
             <div className="dropdown">
               <div tabIndex={0} role="button" className="btn btn-ghost xl:hidden">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
               </div>
               <ul
                 tabIndex={0}
-                className="menu menu-lg *:py-2 bg-base-200 dropdown-content rounded-box z-1 mt-3 w-70 p-2 shadow">
+                className="menu menu-lg *:py-2 bg-base-200 dropdown-content rounded-box z-1 mt-5 w-70 p-2 shadow">
                 {links}
               </ul>
             </div>
             {/* <Link className=""><img src="img/image.png" alt="logo" className='h-12' /></Link> */}
-            <Link className="invert-0 dark:invert-100"><img src="/img/logo.svg" alt="logo" className='h-12' /></Link>
+            <Link className="invert-0 dark:invert-100"><img src="/img/logo.svg" alt="logo" className='sm:h-12 h-full' /></Link>
           </div>
           <div className="navbar-center hidden xl:flex">
             <ul className="menu space-x-4 **:hover:bg-transparent menu-lg menu-horizontal px-1">
@@ -163,6 +163,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
+      <div className="h-16"></div>
     </nav>
   );
 };

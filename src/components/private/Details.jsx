@@ -24,18 +24,18 @@ const Details = () => {
   return (
     <section className="">
       <div className="pt-12 mb-28">
-        <div className="container mx-auto px-8">
-          <Link to='/' className="inline-flex mb-12 items-center text-3xl gap-2"><HiArrowLeft /> Back to home</Link>
-          <div className="bg-base-300 grid lg:grid-cols-2 items-center justify-around gap-10 rounded-md 2xl:p-18 p-10">
+        <div className="container mx-auto px-2 sm:px-8">
+          <Link to='/' className="inline-flex sm:mb-12 mb-6 items-center text-xl sm:text-3xl gap-2"><HiArrowLeft /> Back to home</Link>
+          <div className="bg-base-300 grid lg:grid-cols-2 items-center justify-around gap-10 rounded-md 2xl:p-18 p-6 sm:p-10">
             <div>
               <img src='/img/details.jpg' onError={(e) => { e.target.src = 'https://i.ibb.co/zHN36J7y/not-found-coffee.png'; }} alt={post.name} className='' />
             </div>
             <div className='text-lg space-y-2'>
-              <h3 className='mb-5'><span className='font-bold text-4xl'>{post.title}</span></h3>
+              <h3 className='sm:mb-5'><span className='font-bold text-2xl sm:text-4xl'>{post.title}</span></h3>
               <p>
-                <span className='font-bold text-2xl'>BDT {post.rent} ৳</span>
+                <span className='font-bold text-lg sm:text-2xl'>BDT {post.rent} ৳</span>
               </p>
-              <p className="flex text-xl items-center gap-2">
+              <p className="flex sm:text-xl items-center gap-2">
                 {
                   post.availability === "available" ?
                     <FaCheckToSlot className='text-green-600 text-2xl' /> :
@@ -45,10 +45,10 @@ const Details = () => {
               </p>
 
               <p className='mb-10'>
-                <span className='text-xl'>{post.location}</span>
+                <span className='sm:text-xl'>{post.location}</span>
               </p>
 
-              <h3 className='font-black text-2xl'>Details:</h3>
+              <h3 className='font-black text-xl sm:text-2xl'>Details:</h3>
               <p><span className='font-bold'></span> {post.description}</p>
               <p>
                 <span><span className='font-bold'>Room type:</span> {post.roomType}</span>

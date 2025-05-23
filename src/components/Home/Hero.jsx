@@ -14,7 +14,7 @@ const Hero = () => {
           showStatus={false}
           transitionTime={1500}
           interval={5000}>
-          <div className="bg_interval from-[#FFFBDE] to-[#129990] dark:to-[#FFFBDE] dark:from-[#129990]">
+          <div className="bg_interval h-full from-[#FFFBDE] to-[#129990] dark:to-[#FFFBDE] dark:from-[#129990]">
             <div className="container mx-auto px-10 flex flex-col-reverse xl:flex-row w-full items-center justify-between gap-8 py-16 sm:py-30">
             <div className="space-y-5 max-xl:inline-flex flex-col items-center justify-center text-start">
               <h1 className="md:text-6xl font-bold max-xl:w-xl max-sm:w-auto text-4xl max-xl:text-center">Find Your Ideal Roommate,</h1>
@@ -27,12 +27,12 @@ const Hero = () => {
               <img
                 src="img/hero-1.jpg"
                 alt="Roommates matching"
-                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl h-[600px] object-cover shadow-2xl"
+                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl max-sm:min-w-[300px] h-[400px] sm:h-[600px] object-cover shadow-2xl"
               />
             </div>
           </div>
           </div>
-          <div className="bg_interval from-[#90D1CA] to-[#393E46] dark:to-[#90D1CA] dark:from-[#393E46]">
+          <div className="bg_interval h-full from-[#90D1CA] to-[#393E46] dark:to-[#90D1CA] dark:from-[#393E46]">
             <div className="container mx-auto px-10 flex flex-col-reverse xl:flex-row w-full items-center justify-between gap-8 py-16 sm:py-30">
             <div className="space-y-5 max-xl:inline-flex flex-col items-center justify-center text-start">
               <h1 className="md:text-6xl font-bold max-xl:w-xl max-sm:w-auto text-4xl max-xl:text-center">The Smart Way to Share a Space</h1>
@@ -45,12 +45,12 @@ const Hero = () => {
               <img
                 src="img/hero-2.jpg"
                 alt="Roommates matching"
-                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl h-[600px] object-cover object-top shadow-2xl"
+                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl max-sm:min-w-[300px] h-[400px] sm:h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>
           </div>
-          <div className="bg_interval from-[#EFEEEA] to-[#273F4F] dark:to-[#EFEEEA] dark:from-[#273F4F]">
+          <div className="bg_interval h-full from-[#EFEEEA] to-[#273F4F] dark:to-[#EFEEEA] dark:from-[#273F4F]">
             <div className="container mx-auto px-10 flex flex-col-reverse xl:flex-row w-full items-center justify-between gap-8 py-16 sm:py-30">
             <div className="space-y-5 max-xl:inline-flex flex-col items-center justify-center text-start">
               <h1 className="md:text-6xl font-bold max-xl:w-xl max-sm:w-auto text-4xl max-xl:text-center">Roommate Hunting Made Easy for You</h1>
@@ -63,12 +63,12 @@ const Hero = () => {
               <img
                 src="img/hero-4.jpg"
                 alt="Roommates matching"
-                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl h-[600px] object-cover object-top shadow-2xl"
+                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl max-sm:min-w-[300px] h-[400px] sm:h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>
           </div>
-          <div className="bg_interval from-[#F1EFEC] to-[#604652] dark:to-[#F1EFEC] dark:from-[#604652]">
+          <div className="bg_interval h-full from-[#F1EFEC] to-[#604652] dark:to-[#F1EFEC] dark:from-[#604652]">
             <div className="container mx-auto px-10 flex flex-col-reverse xl:flex-row w-full items-center justify-between gap-8 py-16 sm:py-30">
             <div className="space-y-5 max-xl:inline-flex flex-col items-center justify-center text-start">
               <h1 className="md:text-6xl font-bold max-xl:w-xl max-sm:w-auto text-4xl max-xl:text-center">Making Roommate Smart & Simple</h1>
@@ -81,7 +81,7 @@ const Hero = () => {
               <img
                 src="img/hero-3.webp"
                 alt="Roommates matching"
-                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl h-[600px] object-cover object-top shadow-2xl"
+                className="sm:min-w-xl md:min-w-2xl lg:min-w-4xl xl:min-w-2xl 2xl:min-w-3xl max-sm:min-w-[300px] h-[400px] sm:h-[600px] object-cover object-top shadow-2xl"
               />
             </div>
           </div>
