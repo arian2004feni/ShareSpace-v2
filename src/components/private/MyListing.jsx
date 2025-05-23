@@ -31,7 +31,7 @@ const MyListing = () => {
         fetch(`http://localhost:3000/to-let/id/${id}`, {
           method: 'DELETE'
         })
-          .then(res => res.json)
+          .then(res => res.json())
           .then(data => {
             console.log(data);
             const remaining = posts.filter(p => p._id !== id);

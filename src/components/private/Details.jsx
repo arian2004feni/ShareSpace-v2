@@ -1,25 +1,37 @@
+import { use, useState } from 'react';
+import { BiLike } from 'react-icons/bi';
 import { FaCheckToSlot, FaHouseMedicalCircleXmark } from 'react-icons/fa6';
 import { HiArrowLeft } from 'react-icons/hi';
 import { Link, useLoaderData } from 'react-router';
+import { AuthContext } from '../../Context/AuthContext';
+import toast, { Toaster } from 'react-hot-toast';
 
 const Details = () => {
-  const post = useLoaderData()
-  /*
-  {
-    "_id": "682e50458fcb67eb847b4e1e",
-    "title": "Room available near Dhanmondi 27",
-    "location": "Dhanmondi, Dhaka",
-    "rent": 8500,
-    "roomType": "Single",
-    "lifestyle": "No Smoking, Pets Allowed",
-    "description": "Barir kachhe bus stop, porashona friendly environment. Room ta onek boro ebong alo asey sobsomoy.",
-    "contact": "01711111111",
-    "likeCount": 0,
-    "availability": "available",
-    "email": "tanvir.dhaka@example.com",
-    "name": "Tanvir Hossain"
+  const post = useLoaderData();
+  const { user } = use(AuthContext)
+  // console.log(post.likeCount);
+  const [like, setLike] = useState(post.likeCount)
+
+  const likeMe = (id) => {
+
+    if (post.email !== user.email) {
+
+      fetch(`http://localhost:3000/to-let/id/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'content-type': 'application/json'
+        },
+        body: JSON.stringify({ likeCount: like })
+      })
+        .then(res => res.json())
+        .then(data => {
+          setLike(like + 1)
+          toast.success('Liked!')
+        })
+    } else {
+      toast.error("it's your post")
+    }
   }
-*/
 
   return (
     <section className="">
@@ -31,7 +43,8 @@ const Details = () => {
               <img src='/img/details.jpg' onError={(e) => { e.target.src = 'https://i.ibb.co/zHN36J7y/not-found-coffee.png'; }} alt={post.name} className='' />
             </div>
             <div className='text-lg space-y-2'>
-              <h3 className='sm:mb-5'><span className='font-bold text-2xl sm:text-4xl'>{post.title}</span></h3>
+              <h3><span className='font-bold text-2xl sm:text-4xl'>{post.title}</span></h3>
+              <p className='sm:mb-5 font-bold text-xl'>{like} people are interested</p>
               <p>
                 <span className='font-bold text-lg sm:text-2xl'>BDT {post.rent} ৳</span>
               </p>
@@ -44,7 +57,7 @@ const Details = () => {
                 <span className='font-bold capitalize'>{post.availability}</span>
               </p>
 
-              <p className='mb-10'>
+              <p>
                 <span className='sm:text-xl'>{post.location}</span>
               </p>
 
@@ -54,14 +67,12 @@ const Details = () => {
                 <span><span className='font-bold'>Room type:</span> {post.roomType}</span>
               </p>
               <p className='mb-10'><span className='font-bold'>Lifestyle:</span> {post.lifestyle}</p>
+              <button onClick={() => likeMe(post._id)} className='mb-10 flex items-center text-2xl gap-2 btn btn-primary px-2'><BiLike className='text-4xl' /></button>
 
               <p><span className='font-bold'>Name:</span> {post.name}</p>
               <p><span className='font-bold'>Email:</span> {post.email}</p>
               <p><span className='font-bold'>Contact:</span> {post.contact}</p>
-              <div className="flex ml-auto gap-3">
-                {/* <Link to={`/update-coffee/${_id}`} className="flex justify-end btn p-2 rounded-lg bg-btn-edit text-white"><BiSolidEdit className='' /> Update</Link> */}
-                {/* <button onClick={() => handleDelete(_id)} className="flex justify-end btn p-2 rounded-lg bg-btn-delete text-white"><FaRegTrashAlt className='' /> Delete</button> */}
-              </div>
+              <Toaster/>
             </div>
           </div>
         </div>

@@ -2,13 +2,13 @@ import { FaArrowRight, FaDollarSign, FaLocationDot } from 'react-icons/fa6';
 import { IoHomeSharp } from 'react-icons/io5';
 import { Link } from 'react-router';
 
-const Featured = ({ posts }) => {
+const Featured = ({ posts, nextSectionRef }) => {
 
   // const available = []
   const available = posts.filter(p => p.availability == "available")
 
   return (
-    <section className='py-20 bg-base-200'>
+    <section className='py-20 bg-base-200' ref={nextSectionRef}>
       <div className="container mx-auto px-8">
         <h1 className='text-center text-3xl sm:text-4xl font-bold'>Looking for your ideal roommate?</h1>
         <p className='text-center lg:w-4xl sm:text-lg mx-auto mt-5 mb-12'>Looking for a new place to call home? Browse a wide range of available rooms and shared spaces suited to your lifestyle and budget.Start your journey today and find the perfect space to match your needs!</p>

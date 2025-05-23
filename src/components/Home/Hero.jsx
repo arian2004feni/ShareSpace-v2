@@ -1,7 +1,7 @@
 import { Carousel } from 'react-responsive-carousel';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 
-const Hero = () => {
+const Hero = ({handleScroll}) => {
   return (
     <section>
       <div className="">
@@ -21,7 +21,7 @@ const Hero = () => {
               <p className="text-base-content text-xl max-md:text-center">
                 Life’s better when you share it with the right person.
               </p>
-              <div><button className="btn btn-primary">Get Started</button></div>
+              <div><button onClick={handleScroll} className="btn btn-primary">Get Started</button></div>
             </div>
             <div>
               <img
@@ -39,7 +39,7 @@ const Hero = () => {
               <p className="text-base-content text-xl max-md:text-center">
                 Everything’s easier with the right person by your side.
               </p>
-              <div><button className="btn btn-primary">Get Started</button></div>
+              <div><button onClick={handleScroll} className="btn btn-primary">Get Started</button></div>
             </div>
             <div>
               <img
@@ -57,7 +57,7 @@ const Hero = () => {
               <p className="text-base-content text-xl max-md:text-center">
                 You focus on living — we’ll find who to share it with.
               </p>
-              <div><button className="btn btn-primary">Get Started</button></div>
+              <div><button onClick={handleScroll} className="btn btn-primary">Get Started</button></div>
             </div>
             <div>
               <img
@@ -75,7 +75,7 @@ const Hero = () => {
               <p className="text-base-content text-xl max-md:text-center">
                 No stress, no guessing — just real roommate matches.
               </p>
-              <div><button className="btn btn-primary">Get Started</button></div>
+              <div><button onClick={handleScroll} className="btn btn-primary">Get Started</button></div>
             </div>
             <div>
               <img
